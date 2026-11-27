@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+ * ============================================================
+ *  DESIGN SYSTEM — LABIA CLIPS (Lábia de Cachorro)
+ *  Dark premium: preto, grafite e dourado.
+ *  Todas as cores da marca vivem aqui. Componentes usam as
+ *  classes geradas (bg-ink-900, text-gold-400, etc.).
+ * ============================================================
+ */
+
+@theme {
+  /* Pretos e grafites (fundos, superfícies e bordas) */
+  --color-ink-950: #07070a;
+  --color-ink-900: #0d0d11;
+  --color-ink-850: #121217;
+  --color-ink-800: #18181e;
+  --color-ink-750: #1f1f26;
+  --color-ink-700: #2a2a33;
+  --color-ink-600: #3a3a45;
+  --color-ink-500: #5c5c68;
+  --color-ink-400: #8b8b97;
+  --color-ink-300: #b3b3bd;
+  --color-ink-200: #d6d6dc;
+  --color-ink-100: #efeff2;
+
+  /* Dourado da marca */
+  --color-gold-200: #f8e7b0;
+  --color-gold-300: #f1d27e;
+  --color-gold-400: #e5b94e;
+  --color-gold-500: #d4a032;
+  --color-gold-600: #a97c22;
+  --color-gold-700: #6f5217;
+  --color-gold-900: #2a200b;
+
+  /* Estados (sempre acompanhados de texto, nunca só cor) */
+  --color-ok-400: #4fd18b;
+  --color-ok-900: #0f2a1c;
+  --color-info-400: #6cb4f0;
+  --color-info-900: #0f2234;
+  --color-warn-400: #f39a4f;
+  --color-warn-900: #33200f;
+  --color-danger-400: #f06a6a;
+  --color-danger-900: #351414;
+
+  /* Tipografia */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-sora), var(--font-geist-sans), sans-serif;
+
+  /* Raios e sombras */
+  --radius-card: 1.125rem;
+  --shadow-gold: 0 0 0 1px rgb(229 185 78 / 0.25), 0 8px 30px -8px rgb(212 160 50 / 0.35);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.8);
+}
+
+:root {
+  color-scheme: dark;
+  /* Cores das séries dos gráficos (ordem fixa, validada para daltonismo e
+     contraste sobre o fundo dos cartões #121217). Nunca repetir uma cor:
+     a partir da 8ª série, junta em "Outras". */
+  --chart-1: #3987e5;
+  --chart-2: #d95926;
+  --chart-3: #199e70;
+  --chart-4: #c98500;
+  --chart-5: #d55181;
+  --chart-6: #008300;
+  --chart-7: #9085e9;
+  --chart-8: #e66767;
+  --chart-outras: #8b8b97;
+}
+
+html,
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-ink-100);
+}
+
+body {
+  font-family: var(--font-sans);
+  /* textura sutil: brilho dourado no topo */
+  background-image: radial-gradient(
+    80rem 40rem at 50% -20rem,
+    rgb(212 160 50 / 0.07),
+    transparent 70%
+  );
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgb(229 185 78 / 0.35);
+  color: var(--color-ink-100);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-400);
+  outline-offset: 2px;
+}
+
+/* Texto com degradê dourado (títulos e números de destaque) */
+@utility text-gold-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-gold-200) 0%,
+    var(--color-gold-400) 45%,
+    var(--color-gold-600) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Superfície padrão de cartões */
+@utility surface {
+  background-color: var(--color-ink-850);
+  border: 1px solid var(--color-ink-700);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Números financeiros alinhados */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
